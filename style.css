@@ -622,3 +622,33 @@ body{font-family:'Cormorant Garamond',serif!important;color:#513d48}
   #st .envelope-stage, .music-toggle.playing { animation: none !important; }
   #st .envelope-stage, #st .envelope-art, #inv, #inv.first-page-enter .p1 { transition-duration: .2s !important; animation-duration: .2s !important; }
 }
+
+
+/* V11: slower, more graceful envelope reveal and delayed music control. */
+#st.opening .envelope-stage {
+  transition: transform 1.85s cubic-bezier(.18,.72,.2,1), opacity 1.75s ease, filter 1.75s ease !important;
+  transform: translate(-50%,-50%) scale(1.52) !important;
+  opacity: 0 !important;
+  filter: blur(1.5px) !important;
+}
+#st.opening .envelope-art {
+  transition: transform 1.85s cubic-bezier(.18,.72,.2,1), filter 1.75s ease !important;
+  transform: scale(1.04) !important;
+}
+#st.gone .envelope-stage {
+  transition: transform 1.85s cubic-bezier(.18,.72,.2,1), opacity 1.75s ease !important;
+  opacity: 0 !important;
+  transform: translate(-50%,-50%) scale(1.58) !important;
+}
+/* Keep the control completely absent on the envelope/cover screen. */
+.music-toggle {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity .45s ease, visibility .45s ease !important;
+}
+body.music-ready .music-toggle {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}

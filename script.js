@@ -88,9 +88,13 @@ function open(){
       const delay=Math.max(0, Number(el.dataset.at)||0);
       setTimeout(()=>el.classList.add('in'), delay);
     });
-  },520);
-  setTimeout(()=>st.classList.add('gone'),1250);
-  setTimeout(()=>st.remove(),2050);
+  },850);
+  /* Let the envelope's slower zoom/fade finish before removing its layer. */
+  setTimeout(()=>st.classList.add('gone'),2050);
+  setTimeout(()=>{
+    st.remove();
+    document.body.classList.add('music-ready');
+  },2900);
 }
 $('#st').addEventListener('click',open);
 (async()=>{const imgs=[...$$('img')].map(i=>i.decode().catch(()=>0));
