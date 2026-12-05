@@ -9,6 +9,32 @@ $('.abg').style.backgroundImage=`url(${BG})`;
 
 
 const au=new Audio(MP3);au.loop=false;au.preload='auto';au.volume=0;let songStopTimer=0;
+const musicToggle=$('#musicToggle');
+function updateMusicButton(){
+  if(!musicToggle)return;
+  const playing=!au.paused;
+  musicToggle.classList.toggle('playing',playing);
+  musicToggle.setAttribute('aria-pressed',String(playing));
+  musicToggle.setAttribute('aria-label',playing?'Pause music':'Play music');
+  musicToggle.querySelector('.music-state').textContent=playing?'Ⅱ':'♫';
+}
+musicToggle?.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!au.paused){
+    au.pause();
+    clearTimeout(songStopTimer);
+  }else{
+    au.play().then(()=>{
+      clearTimeout(songStopTimer);
+      songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}updateMusicButton()},45000);
+      updateMusicButton();
+    }).catch(()=>{});
+  }
+  updateMusicButton();
+});
+au.addEventListener('play',updateMusicButton);
+au.addEventListener('pause',updateMusicButton);
+
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});window.addEventListener('pagehide',()=>au.pause());
 const MAP='https://maps.app.goo.gl/xVW2nznj2i73o6DZ8?g_st=ic',ADDR='Chaudhary Guest House, Arazibagh, Azamgarh';
 $('#mp').href=MAP;$('#dir').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ADDR);
@@ -38,28 +64,33 @@ cd();setInterval(()=>{if($('.sd').classList.contains('on'))cd()},1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;t.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!t.classList.contains('p1'))t.classList.add('go')}),{threshold:.1});
 $$('.sec').forEach(s=>io.observe(s));
 
-/* Envelope opening: release the seal, unfold/fade the envelope, and reveal page one. */
+/* Envelope opening: zoom/fade the transparent envelope into the first invitation page. */
 let opened=0;
 function open(){
   if(opened)return;
   opened=1;
   const st=$('#st'), inv=$('#inv'), first=$('.p1');
   st.classList.add('opening');
-  au.play().catch(()=>{});
+  au.play().then(updateMusicButton).catch(()=>{});
   clearTimeout(songStopTimer);
-  songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}},45000);
+  songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}updateMusicButton()},45000);
   let v=0;
   const iv=setInterval(()=>{v=Math.min(.55,v+.02);au.volume=v;if(v>=.55)clearInterval(iv)},120);
   burst('p');
+
+  /* Reveal the first page as the envelope zooms away, then bring each line in on its original data-at timing. */
   setTimeout(()=>{
     inv.classList.add('show','first-page-enter');
     first.classList.add('on');
-    $$('.p1 .rv').forEach(e=>e.classList.add('in'));
     document.body.classList.remove('lock');
     window.scrollTo(0,0);
+    $$('.p1 [data-at]').forEach(el=>{
+      const delay=Math.max(0, Number(el.dataset.at)||0);
+      setTimeout(()=>el.classList.add('in'), delay);
+    });
   },520);
-  setTimeout(()=>st.classList.add('gone'),1450);
-  setTimeout(()=>st.remove(),2250);
+  setTimeout(()=>st.classList.add('gone'),1250);
+  setTimeout(()=>st.remove(),2050);
 }
 $('#st').addEventListener('click',open);
 (async()=>{const imgs=[...$$('img')].map(i=>i.decode().catch(()=>0));
