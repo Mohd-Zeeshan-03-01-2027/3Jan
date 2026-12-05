@@ -480,3 +480,133 @@ body{font-family:'Cormorant Garamond',serif!important;color:#513d48}
 @media (max-height: 700px) {
   #st .envelope-stage { width: min(78vw, 390px) !important; height: min(78vw, 390px) !important; top: 45% !important; }
 }
+
+
+/* V10: use the newly supplied wide envelope artwork at its native 3:2 ratio */
+#st {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  display: block !important;
+  background: #fbf4ef url("assets/bg.jpg") center center / cover no-repeat !important;
+  opacity: 1;
+  z-index: 20;
+}
+#st .envelope-stage {
+  position: absolute !important;
+  left: 50% !important;
+  top: 44% !important;
+  width: min(94vw, 720px) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  transform-origin: center center !important;
+  background-image: url("assets/envelope.jpg") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  filter: drop-shadow(0 14px 22px rgba(94,57,73,.13)) !important;
+  animation: envelope-float-v10 4.8s ease-in-out infinite !important;
+  transition: transform 1.25s cubic-bezier(.18,.72,.22,1), opacity .95s ease !important;
+  z-index: 2 !important;
+}
+#st .envelope-art { display: none !important; }
+#st .seal-glow {
+  left: 50% !important;
+  top: 57% !important;
+  width: 22% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  transform: translate(-50%,-50%) !important;
+}
+@keyframes envelope-float-v10 {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+#st #tap {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(7vh + env(safe-area-inset-bottom,0px)) !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 5 !important;
+  display: block !important;
+  width: max-content !important;
+  max-width: 92vw !important;
+  white-space: nowrap !important;
+  padding: 10px 16px !important;
+  border-radius: 28px !important;
+  background: rgba(255,249,246,.55) !important;
+  color: #78576c !important;
+  font-family: 'Cormorant Garamond',serif !important;
+  font-size: 15px !important;
+  letter-spacing: .19em !important;
+  text-align: center !important;
+  opacity: 0 !important;
+}
+#st #tap.rdy { opacity: 1 !important; }
+#st.opening .envelope-stage {
+  animation: none !important;
+  translate: 0 0 !important;
+  transform: translate(-50%,-50%) scale(2.35) !important;
+  opacity: 0 !important;
+  filter: blur(2px) !important;
+  transition: transform 1.35s cubic-bezier(.18,.72,.22,1), opacity 1.05s ease .2s, filter 1.1s ease !important;
+}
+#st.gone .envelope-stage { opacity: 0 !important; }
+#st.gone #tap { opacity: 0 !important; }
+
+/* Smooth crossfade/zoom into the first invitation page */
+#inv.first-page-enter .p1 {
+  animation: invitation-page-zoom-v10 1.1s cubic-bezier(.2,.75,.25,1) both !important;
+}
+@keyframes invitation-page-zoom-v10 {
+  from { opacity: 0; transform: scale(1.08); filter: blur(4px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+/* Restore the handwritten, line-by-line reveal for the couple's names.
+   Each name is one line and is progressively revealed from left to right. */
+#inv.first-page-enter .p1 .nm.rv {
+  display: block !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  clip-path: inset(0 100% 0 0) !important;
+  opacity: 1 !important;
+  animation: name-write-v10 1.85s steps(24, end) forwards !important;
+}
+#inv.first-page-enter .p1 .nm.rv:nth-of-type(4) {
+  animation-delay: 1.05s !important;
+}
+#inv.first-page-enter .p1 .nm.rv:nth-of-type(8) {
+  animation-delay: 3.05s !important;
+}
+@keyframes name-write-v10 {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (max-width: 380px) {
+  #st .envelope-stage {
+    width: 94vw !important;
+    aspect-ratio: 3 / 2 !important;
+    top: 43% !important;
+  }
+  #st #tap { font-size: 12px !important; letter-spacing: .15em !important; }
+}
+@media (max-height: 700px) {
+  #st .envelope-stage { width: min(86vw, 620px) !important; top: 43% !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #st .envelope-stage { animation: none !important; }
+  #st.opening .envelope-stage { transform: translate(-50%,-50%) scale(1.3) !important; }
+  #inv.first-page-enter .p1 .nm.rv { animation-duration: .2s !important; }
+}

@@ -38,7 +38,7 @@ cd();setInterval(()=>{if($('.sd').classList.contains('on'))cd()},1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;t.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!t.classList.contains('p1'))t.classList.add('go')}),{threshold:.1});
 $$('.sec').forEach(s=>io.observe(s));
 
-/* Envelope opening: release the seal, unfold/fade the envelope, and reveal page one. */
+/* V10 opening: envelope zooms forward and crossfades into the invitation. */
 let opened=0;
 function open(){
   if(opened)return;
@@ -51,6 +51,8 @@ function open(){
   let v=0;
   const iv=setInterval(()=>{v=Math.min(.55,v+.02);au.volume=v;if(v>=.55)clearInterval(iv)},120);
   burst('p');
+
+  /* Start the page reveal during the envelope zoom so there is no blank frame. */
   setTimeout(()=>{
     inv.classList.add('show','first-page-enter');
     first.classList.add('on');
@@ -58,8 +60,9 @@ function open(){
     document.body.classList.remove('lock');
     window.scrollTo(0,0);
   },520);
+
   setTimeout(()=>st.classList.add('gone'),1450);
-  setTimeout(()=>st.remove(),2250);
+  setTimeout(()=>st.remove(),2050);
 }
 $('#st').addEventListener('click',open);
 (async()=>{const imgs=[...$$('img')].map(i=>i.decode().catch(()=>0));
