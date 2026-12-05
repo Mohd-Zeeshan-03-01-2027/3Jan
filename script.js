@@ -9,6 +9,23 @@ $('.abg').style.backgroundImage=`url(${BG})`;
 
 
 const au=new Audio(MP3);au.loop=false;au.preload='auto';au.volume=0;let songStopTimer=0;
+const musicBtn=$('#music-toggle');
+function syncMusicButton(){
+  const playing=!au.paused;
+  musicBtn.classList.toggle('playing',playing);
+  musicBtn.setAttribute('aria-label',playing?'Pause music':'Play music');
+  musicBtn.setAttribute('aria-pressed',String(playing));
+  musicBtn.title=playing?'Pause music':'Play music';
+  musicBtn.querySelector('.music-state').textContent=playing?'Ⅱ':'▶';
+}
+musicBtn.addEventListener('click',async()=>{
+  if(!au.paused){au.pause();syncMusicButton();return;}
+  try{await au.play();au.volume=Math.max(au.volume,.42);syncMusicButton();}
+  catch(e){toast('Tap again to play music');}
+});
+au.addEventListener('play',syncMusicButton);
+au.addEventListener('pause',syncMusicButton);
+
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});window.addEventListener('pagehide',()=>au.pause());
 const MAP='https://maps.app.goo.gl/xVW2nznj2i73o6DZ8?g_st=ic',ADDR='Chaudhary Guest House, Arazibagh, Azamgarh';
 $('#mp').href=MAP;$('#dir').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ADDR);
@@ -38,31 +55,31 @@ cd();setInterval(()=>{if($('.sd').classList.contains('on'))cd()},1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;t.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!t.classList.contains('p1'))t.classList.add('go')}),{threshold:.1});
 $$('.sec').forEach(s=>io.observe(s));
 
-/* V10 opening: envelope zooms forward and crossfades into the invitation. */
+/* Envelope opening: zoom forward, cross-fade, then reveal the invitation text line by line. */
 let opened=0;
 function open(){
   if(opened)return;
   opened=1;
   const st=$('#st'), inv=$('#inv'), first=$('.p1');
   st.classList.add('opening');
-  au.play().catch(()=>{});
+  au.play().then(syncMusicButton).catch(syncMusicButton);
   clearTimeout(songStopTimer);
-  songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}},45000);
+  songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}syncMusicButton();},45000);
   let v=0;
-  const iv=setInterval(()=>{v=Math.min(.55,v+.02);au.volume=v;if(v>=.55)clearInterval(iv)},120);
+  const iv=setInterval(()=>{v=Math.min(.48,v+.02);au.volume=v;if(v>=.48)clearInterval(iv)},120);
   burst('p');
-
-  /* Start the page reveal during the envelope zoom so there is no blank frame. */
   setTimeout(()=>{
     inv.classList.add('show','first-page-enter');
     first.classList.add('on');
-    $$('.p1 .rv').forEach(e=>e.classList.add('in'));
+    $$('.p1 .rv').forEach((e,i)=>{
+      e.classList.add('in');
+      e.style.setProperty('--line-delay',`${0.18+i*0.34}s`);
+    });
     document.body.classList.remove('lock');
     window.scrollTo(0,0);
-  },520);
-
+  },650);
   setTimeout(()=>st.classList.add('gone'),1450);
-  setTimeout(()=>st.remove(),2050);
+  setTimeout(()=>st.remove(),2350);
 }
 $('#st').addEventListener('click',open);
 (async()=>{const imgs=[...$$('img')].map(i=>i.decode().catch(()=>0));
