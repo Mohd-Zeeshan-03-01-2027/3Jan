@@ -38,35 +38,28 @@ cd();setInterval(()=>{if($('.sd').classList.contains('on'))cd()},1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;t.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!t.classList.contains('p1'))t.classList.add('go')}),{threshold:.1});
 $$('.sec').forEach(s=>io.observe(s));
 
-/* opening: turn the cover, then reveal the invitation page directly */
+/* Envelope opening: release the seal, unfold/fade the envelope, and reveal page one. */
 let opened=0;
 function open(){
   if(opened)return;
   opened=1;
-  const st=$('#st'), inv=$('#inv');
-  st.classList.add('open');
+  const st=$('#st'), inv=$('#inv'), first=$('.p1');
+  st.classList.add('opening');
   au.play().catch(()=>{});
   clearTimeout(songStopTimer);
   songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}},45000);
   let v=0;
   const iv=setInterval(()=>{v=Math.min(.55,v+.02);au.volume=v;if(v>=.55)clearInterval(iv)},120);
-
-  /* Give the 3D cover time to swing open before moving into the printed page. */
-  setTimeout(()=>burst('p'),650);
+  burst('p');
   setTimeout(()=>{
     inv.classList.add('show','first-page-enter');
+    first.classList.add('on');
+    $$('.p1 .rv').forEach(e=>e.classList.add('in'));
     document.body.classList.remove('lock');
     window.scrollTo(0,0);
-    st.classList.add('zoom');
-  },1250);
-  setTimeout(()=>{
-    st.classList.add('gone');
-  },1900);
-  setTimeout(()=>{
-    st.remove();
-    /* Keep the first invitation page fully readable; later sections animate on scroll. */
-    $$('.p1 .rv').forEach(e=>e.classList.add('in'));
-  },2550);
+  },520);
+  setTimeout(()=>st.classList.add('gone'),1450);
+  setTimeout(()=>st.remove(),2250);
 }
 $('#st').addEventListener('click',open);
 (async()=>{const imgs=[...$$('img')].map(i=>i.decode().catch(()=>0));
