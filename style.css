@@ -222,3 +222,142 @@ body{font-family:'Cormorant Garamond',serif!important;color:#513d48}
 .tg,.so,.iv,.addr,.cd,.bt,.ad{font-family:'Cormorant Garamond',serif!important}
 .nm{font-size:clamp(42px,11vw,54px)!important;line-height:1.02!important}
 @media(max-width:380px){.nm{font-size:clamp(38px,10vw,46px)!important}}
+
+
+/* V6 polish: precise book proportions, clean page reveal, Algerian-style names */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&display=swap');
+
+#st .scene {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 48%;
+  transition: transform 1.35s cubic-bezier(.2,.75,.25,1), opacity .45s ease 1.15s;
+}
+#st .book {
+  width: min(72vw, 318px);
+  aspect-ratio: 0.76 / 1;
+  transform: perspective(1200px) rotateY(-5deg) rotateX(1deg);
+  transform-origin: center center;
+  filter: drop-shadow(0 17px 18px rgba(73,48,60,.20));
+}
+#st.open .book {
+  transform: perspective(1200px) rotateY(0) rotateX(0);
+}
+#st .cov, #st .cf, #st .cb {
+  border-radius: 5px 9px 9px 5px;
+}
+#st .cf {
+  background-image: url("assets/book-cover.jpg") !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  box-shadow: inset 5px 0 8px rgba(91,65,72,.13), 2px 4px 8px rgba(80,55,65,.12) !important;
+}
+#st .cf:before, #st .cf:after { display:none !important; }
+#st .cb {
+  background: linear-gradient(90deg,#e7d6c5,#fffaf5 20%,#f0e3d8) !important;
+}
+#st.zoom .scene {
+  transform: scale(2.65);
+  opacity: 0;
+}
+#st.open .cov {
+  transition: transform 1.25s cubic-bezier(.45,.02,.2,1);
+}
+#st #tap {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: .22em;
+  font-size: 13px;
+}
+#inv .p1 {
+  transform-origin: center center;
+}
+#inv.first-page-enter .p1 {
+  animation: first-page-arrive .85s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes first-page-arrive {
+  from { opacity: .2; transform: scale(.92) translateY(18px); filter: blur(5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+#inv.first-page-enter .p1 .rv {
+  opacity: 1 !important;
+  animation: first-page-text .65s ease both;
+}
+#inv.first-page-enter .p1 .rv:nth-child(1) { animation-delay: .10s; }
+#inv.first-page-enter .p1 .rv:nth-child(2) { animation-delay: .18s; }
+#inv.first-page-enter .p1 .rv:nth-child(3) { animation-delay: .26s; }
+#inv.first-page-enter .p1 .rv:nth-child(4) { animation-delay: .34s; }
+#inv.first-page-enter .p1 .rv:nth-child(5) { animation-delay: .42s; }
+#inv.first-page-enter .p1 .rv:nth-child(6) { animation-delay: .50s; }
+#inv.first-page-enter .p1 .rv:nth-child(7) { animation-delay: .58s; }
+#inv.first-page-enter .p1 .rv:nth-child(8) { animation-delay: .66s; }
+#inv.first-page-enter .p1 .rv:nth-child(9) { animation-delay: .74s; }
+#inv.first-page-enter .p1 .rv:nth-child(10) { animation-delay: .82s; }
+@keyframes first-page-text {
+  from { opacity:0; transform:translateY(8px); filter:blur(3px); }
+  to { opacity:1; transform:none; filter:blur(0); }
+}
+/* Algerian display lettering for the couple's names (with a close web-safe fallback) */
+.nm {
+  font-family: 'Algerian', 'Cinzel Decorative', 'Cormorant Garamond', serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: .015em !important;
+  font-size: clamp(29px, 8.2vw, 41px) !important;
+  line-height: 1.12 !important;
+}
+@media (max-width:380px) {
+  .nm { font-size: clamp(26px, 7.4vw, 34px) !important; }
+}
+/* A decorative silk tassel; remove emoji/finger cue */
+.lantern, .fg { display:none !important; }
+.tas {
+  width: 40px !important;
+  height: 142px !important;
+  margin-left: -20px !important;
+  top: 12px !important;
+  align-items: center !important;
+}
+.tas:before {
+  content:"" !important;
+  position:absolute !important;
+  left:19px !important;
+  top:0 !important;
+  width:2px !important;
+  height:34px !important;
+  background:linear-gradient(90deg,#8c6a3e,#e7cf91,#a17d48) !important;
+}
+.tas:after {
+  content:"" !important;
+  position:absolute !important;
+  left:11px !important;
+  top:28px !important;
+  width:18px !important;
+  height:13px !important;
+  border-radius:50% 50% 35% 35% !important;
+  background:radial-gradient(circle at 35% 25%,#fff0c4,#c29a55 58%,#86613c) !important;
+  box-shadow:0 2px 4px rgba(65,42,35,.18) !important;
+}
+.tas i {
+  display:block !important;
+  position:absolute !important;
+  top:39px !important;
+  left:10px !important;
+  width:20px !important;
+  height:65px !important;
+  border-radius:5px 5px 48% 48% / 4px 4px 18% 18% !important;
+  background:linear-gradient(90deg,#6d344f 0%,#a45c78 24%,#d19aad 48%,#8e4967 72%,#623047 100%) !important;
+  box-shadow:inset 1px 0 2px rgba(255,255,255,.35), inset -2px 0 3px rgba(44,20,35,.2), 0 3px 5px rgba(70,42,55,.18) !important;
+}
+.tas i:before {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  left:8px !important;
+  bottom:-13px !important;
+  width:2px !important;
+  height:17px !important;
+  background:#a45c78 !important;
+  box-shadow:-5px -1px 0 #a45c78,5px -1px 0 #a45c78,-2px 0 0 #d19aad,2px 0 0 #d19aad !important;
+}
+.tas.h i { opacity:.65; }
