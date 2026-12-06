@@ -8,7 +8,7 @@ function mg(n){const c=document.createElement('canvas');c.width=30;c.height=n*15
 $('.abg').style.backgroundImage=`url(${BG})`;
 
 
-const au=new Audio(MP3);au.loop=false;au.preload='auto';au.volume=0;let songStopTimer=0;
+const au=new Audio(MP3);au.loop=true;au.preload='auto';au.volume=0;let songStopTimer=0;
 const musicToggle=$('#musicToggle');
 function updateMusicButton(){
   if(!musicToggle)return;
@@ -26,7 +26,6 @@ musicToggle?.addEventListener('click',e=>{
   }else{
     au.play().then(()=>{
       clearTimeout(songStopTimer);
-      songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}updateMusicButton()},45000);
       updateMusicButton();
     }).catch(()=>{});
   }
@@ -73,7 +72,6 @@ function open(){
   st.classList.add('opening');
   au.play().then(updateMusicButton).catch(()=>{});
   clearTimeout(songStopTimer);
-  songStopTimer=setTimeout(()=>{au.pause();try{au.currentTime=0}catch(e){}updateMusicButton()},45000);
   let v=0;
   const iv=setInterval(()=>{v=Math.min(.55,v+.02);au.volume=v;if(v>=.55)clearInterval(iv)},120);
   burst('p');
